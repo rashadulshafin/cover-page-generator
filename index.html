@@ -83,8 +83,8 @@ textarea{resize:vertical;min-height:64px}
 @media (max-width:520px){.templates{grid-template-columns:1fr 1fr;gap:8px}}
 .tpl{border:2px solid var(--line);background:var(--field);border-radius:12px;padding:10px 8px;text-align:center;color:var(--ink)}
 .tpl[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.3)}
-.tpl .swatch{display:block;height:52px;border-radius:6px;margin-bottom:8px;border:1px solid var(--line);position:relative;overflow:hidden;background:#fff}
-.tpl .swatch::before{content:"";position:absolute;left:18%;right:18%;top:12px;height:5px;background:#ddd;border-radius:3px;box-shadow:0 10px 0 #e7e7e7,0 20px 0 #eee}
+.tpl .swatch{display:block;height:96px;border-radius:6px;margin-bottom:8px;border:1px solid var(--line);position:relative;overflow:hidden;background:#fff}
+.tpl .swatch::before{content:"";position:absolute;left:18%;right:18%;top:14px;height:6px;background:#c9c9c9;border-radius:3px;box-shadow:0 12px 0 #dcdcdc,0 24px 0 #e6e6e6,0 44px 0 #eee,0 54px 0 #f2f2f2}.tpl .swatch::after{content:"";position:absolute;left:50%;top:58px;width:34%;height:5px;margin-left:-17%;background:#e2e2e2;border-radius:3px;box-shadow:0 10px 0 #ececec}
 .tpl[data-tpl=burgundy] .swatch{border:2px solid #5c1220;outline:1px solid #c9a227;outline-offset:-5px}
 .tpl[data-tpl=classic] .swatch{border:2px solid #111}
 .tpl[data-tpl=minimal] .swatch{border-left:8px solid #5c1220}
@@ -93,11 +93,11 @@ textarea{resize:vertical;min-height:64px}
 .tpl[data-tpl=geometric] .swatch{background:linear-gradient(135deg,#0f766e 0 26px,#fff 26px),linear-gradient(315deg,#f59e0b 0 18px,#fff 18px)}
 .tpl[data-tpl=intl] .swatch{border-top:2px solid #111;border-bottom:2px solid #111}
 .tpl[data-tpl=apa] .swatch{border-color:#bbb}
-.tpl[data-tpl=apa] .swatch::before{top:24px;left:24%;right:24%}
+.tpl[data-tpl=apa] .swatch::before{top:34px;left:24%;right:24%}
 .tpl[data-tpl=mla] .swatch{border-color:#bbb}
 .tpl[data-tpl=mla] .swatch::before{left:10%;right:42%}
 .tpl[data-tpl=chicago] .swatch{border-top:4px double #111;border-bottom:4px double #111}
-.tpl[data-tpl=chicago] .swatch::before{left:28%;right:28%;top:16px}
+.tpl[data-tpl=chicago] .swatch::before{left:28%;right:28%;top:22px}
 .tpl[data-tpl=intl] .swatch::before{left:12%;right:12%}
 .tpl[data-tpl=european] .swatch{border-top:5px solid #1f4e79}
 .tpl[data-tpl=european] .swatch::before{left:10%;right:34%}
@@ -105,8 +105,9 @@ textarea{resize:vertical;min-height:64px}
 .tpl b{display:block;font-size:13.5px}
 .tpl small{color:var(--muted);font-size:11.5px;line-height:1.35;display:block;margin-top:2px}
 .guide-note{margin-top:14px;background:var(--wine-soft);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.guide-note h3{margin:0 0 6px;font-size:14.5px;color:var(--wine)}
-:root[data-theme="dark"] .guide-note h3{color:var(--gold-soft)}
+.guide-note summary{cursor:pointer;font-weight:700;font-size:14.5px;color:var(--wine)}
+.guide-note p{margin-top:8px}
+:root[data-theme="dark"] .guide-note summary{color:var(--gold-soft)}
 .guide-note p{margin:0;font-size:13.5px;line-height:1.6;color:var(--ink)}
 .guide-note ul{margin:8px 0 0;padding-left:18px;font-size:13.5px;line-height:1.6;color:var(--ink)}
 .guide-note li+li{margin-top:4px}
@@ -490,6 +491,8 @@ footer a svg{width:15px;height:15px;vertical-align:-2px;margin-right:5px}
 .sheet.xdense .cover-logo img{max-height:48px}
 .sheet.xdense .cover-logo .crest{width:46px;height:46px;font-size:16px}
 .sheet.xdense .uni{font-size:22px}
+.sheet.dense[data-tpl=geometric]{background-image:linear-gradient(135deg,var(--accent) 0 100px,transparent 100px),linear-gradient(315deg,var(--accent-2) 0 110px,transparent 110px)}
+.sheet.xdense[data-tpl=geometric]{background-image:linear-gradient(135deg,var(--accent) 0 80px,transparent 80px),linear-gradient(315deg,var(--accent-2) 0 90px,transparent 90px)}
 .sheet.xdense .dept{font-size:15px;margin-top:3px}
 .sheet.xdense .rule{margin-top:10px}
 .sheet.xdense .doc-type{margin-top:12px}
@@ -611,8 +614,8 @@ footer a svg{width:15px;height:15px;vertical-align:-2px;margin-right:5px}
         <button type="button" class="tpl" data-tpl="academic" aria-pressed="false"><span class="swatch"></span><b>Academic Crest</b><small>Double frame, classic serif</small></button>
         <button type="button" class="tpl" data-tpl="geometric" aria-pressed="false"><span class="swatch"></span><b>Geometric Bold</b><small>Corner blocks, modern sans</small></button>
       </div>
-      <div class="guide-note" role="note" aria-label="Choosing a design">
-        <h3>Before you choose a design</h3>
+      <details class="guide-note" aria-label="Choosing a design">
+        <summary>Before you choose a design — tap to read</summary>
         <p>No design is guaranteed to be accepted everywhere — every university, department, and teacher has their own rules.</p>
         <ul>
           <li><strong>Safest almost everywhere:</strong> <strong>Classic B&amp;W, International Formal, APA-Inspired, MLA-Inspired and Chicago-Inspired</strong> are plain black-and-white with no decoration — the safest choices at universities anywhere in the world, in Bangladesh and abroad.</li>
@@ -622,7 +625,7 @@ footer a svg{width:15px;height:15px;vertical-align:-2px;margin-right:5px}
           <li>First time submitting? Ask your teacher or senior students which format they expect.</li>
           <li>If you are unsure, use <strong>Classic B&amp;W</strong> or <strong>International Formal</strong> — and whichever design you pick, make sure the university, department, course code, your name and ID, and your teacher's name are correct and clear.</li>
         </ul>
-      </div>
+      </details>
       <div style="height:18px"></div>
       <div class="field" style="margin-bottom:0">
         <label>University color <span class="hint">(pick your university's color — the cover updates instantly)</span></label>
@@ -1046,10 +1049,10 @@ footer a svg{width:15px;height:15px;vertical-align:-2px;margin-right:5px}
 
 <section class="share-box" style="margin-top:26px" aria-label="Share with your group">
       <h3>Share with your group</h3>
-      <p>Fill in the details once, copy the share code, and add it to the end of this page's web address to make a share link. Send that link to your group members — when they open it, every detail is already filled in and they only change their name and ID. The university logo is not included in the link. <strong>Please note:</strong> anyone who has the link can read every detail in it, so only share it with people you trust — and never type passwords or other sensitive information into this form.</p>
+      <p>Fill in the details once and copy the share link. Send that link to your group members — when they open it, the shared details are already filled in and they only add their own name and ID. The university logo is not included in the link. <strong>Privacy note:</strong> the share link contains every detail you typed — names, student IDs, course and teacher details. Anyone who has the link can read all of it, so only send it to your group members, and never type passwords or other sensitive information into this form. Nothing is uploaded to a server: your details stay in your own browser unless you share the link yourself.</p>
       <div class="row">
-        <button type="button" class="share-btn" id="shareBtn">Copy share code</button>
-        <input type="text" id="shareOut" readonly placeholder="Your share code will appear here" aria-label="Share code">
+        <button type="button" class="share-btn" id="shareBtn">Copy share link</button>
+        <input type="text" id="shareOut" readonly placeholder="Your share link will appear here" aria-label="Share link">
       </div>
       <div class="paste">
         <label for="shareIn">Got a share link from a group member?</label>
@@ -1745,7 +1748,10 @@ footer a svg{width:15px;height:15px;vertical-align:-2px;margin-right:5px}
       data.members = state.members;
       data.name = ""; data.id = "";
     } else {
+      /* Single mode: leave the sender's own name, ID and extra lines
+         out, so a friend cannot download a cover with them still on it. */
       data.members = [{name:"",id:""},{name:"",id:""}];
+      data.name = ""; data.id = ""; data.extraBy = [];
     }
     var json = JSON.stringify(data);
     var bytes = new TextEncoder().encode(json);
@@ -1819,6 +1825,8 @@ footer a svg{width:15px;height:15px;vertical-align:-2px;margin-right:5px}
       if(!d || !applyData(d, true)) throw new Error("bad data");
       /* don't overwrite this student's own saved details with a group member's */
       $("f-save").checked = false;
+      /* take the details out of the address bar once they are loaded */
+      try{ history.replaceState(null, "", location.pathname); }catch(e){}
       update();
       flash("Details loaded from the share link. Just update your name and ID, then download. Saving is paused so your own saved details stay untouched — tick \u201cSave my details\u201d to keep these instead.", false);
       return true;
@@ -1828,21 +1836,21 @@ footer a svg{width:15px;height:15px;vertical-align:-2px;margin-right:5px}
     }
   }
   $("shareBtn").addEventListener("click", function(){
-    var ending = "#d=" + encodeShare();
+    var link = location.origin + location.pathname + "#d=" + encodeShare();
     var out = $("shareOut");
-    out.value = ending;
+    out.value = link;
     out.focus(); out.select();
     function done(){
-      flash("Copied! Add it to the end of this page's web address and send the full link to your group. They can also paste the code into the box below. Remember: anyone with the link can read these details.", false);
+      flash("Copied! Send this full link to your group — when they open it, the details are already filled in. Remember: anyone with the link can read these details.", false);
     }
     if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(ending).then(done, function(){
+      navigator.clipboard.writeText(link).then(done, function(){
         try{ document.execCommand("copy"); done(); }
-        catch(e){ flash("Your share code is in the box — copy it and add it to the end of this page's web address.", false); }
+        catch(e){ flash("Your share link is in the box — copy it and send it to your group.", false); }
       });
     } else {
       try{ document.execCommand("copy"); done(); }
-      catch(e){ flash("Your share code is in the box — copy it and add it to the end of this page's web address.", false); }
+      catch(e){ flash("Your share link is in the box — copy it and send it to your group.", false); }
     }
   });
   window.addEventListener("hashchange", function(){
@@ -2880,6 +2888,7 @@ footer a svg{width:15px;height:15px;vertical-align:-2px;margin-right:5px}
   renderMembers();
   renderExtraLines("by");
   renderExtraLines("to");
+  setDocUI(state.doc);
   setTplUI(state.tpl);
   update();
   var sharedCode = extractShareCode(window.location.hash) || extractShareCode(window.location.search);
